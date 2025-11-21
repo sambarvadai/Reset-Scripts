@@ -1,0 +1,35 @@
+name: Windows Reset Script
+description: Run this script whenever you reset a windows machine or switch to a new windows system.
+author: Anirudh Chandrasekaran
+
+tasks:
+  - name: Install Chocolatey
+    win_shell: |
+      Set-ExecutionPolicy Bypass -Scope Process -Force
+      [System.Net.ServicePointManager]::SecurityProtocol = 3072
+      iex ((New-Object System.Net.WebClient).DownloadString('https://chocolatey.org/install.ps1'))
+    
+  - name: Install common applications
+    win_chocolatey:
+     name:
+      - vscode
+      - googlechrome
+      - bitwarden
+      - git
+      - nodejs
+      - python
+      - clion-ide
+      - androidstudio
+      - postman
+      - discord
+      - intellijidea-edu
+      - postgresql
+      - notion
+      - pycharm-edu
+      - docker-desktop
+      - figma
+      - spotify
+      - brave
+      - cygwin
+    state: present
+  
